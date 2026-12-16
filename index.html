@@ -172,10 +172,9 @@ function render(){
       : i.price != null
         ? `Hi ${SHOP.name}! I'd like to buy "${i.name}" (Dhs. ${i.price} AED).`
         : `Hi ${SHOP.name}! I'd like to buy "${i.name}". What is the price?`;
-    const link = i.img ? "\n" + location.origin + "/p/" + i.img.replace(/^img\/|\.jpg$/g, "") + "/" : "";
     const pic = i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">` : `<span class="ph">Photo coming soon</span>`;
     const tag = i.sold ? '<span class="tag">Sold out</span>' : i.isNew ? '<span class="tag new">New</span>' : '';
-    return `<a class="item" href="${wa(msg + link)}" target="_blank" rel="noopener">
+    return `<a class="item" href="${wa(msg)}" target="_blank" rel="noopener">
       <div class="pic">${pic}</div>
       <div class="meta"><span class="name">${esc(i.name)}</span><span class="buy">${i.sold ? "Ask" : "Buy"} +</span></div>
       <div class="price">${esc(fmt(i.price))}</div>
