@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>artitselfstudio</title>
+<meta name="description" content="Handmade, hand-painted ceramics by artitselfstudio. Browse the pieces and order on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Della+Respira&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f2e4;--ink:#2b2a22;--soft:#7d786a;--tile:#ece6d6;--blue:#c4d6ee;--butter:#f1e3a0;--line:#d9d1bc;--serif:"Cormorant Garamond",Georgia,serif}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+em{font-style:italic}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 26px;border-radius:999px;background:var(--butter);font-size:13px;font-weight:500;transition:background .2s}
+.pill:hover{background:#ead68a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* strip + nav */
+.strip{background:var(--blue);text-align:center;font-size:12px;padding:7px 16px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 0}
+nav .links{display:flex;gap:clamp(14px,2.5vw,32px);font-size:13px;font-weight:400}
+.logo{font:400 clamp(26px,3vw,32px)/1 "Della Respira",Georgia,serif;letter-spacing:-.06em}
+nav .icons{justify-self:end}
+nav .icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tile)}
+@media(max-width:640px){nav{grid-template-columns:auto 1fr}nav .links{display:none}}
+
+/* intro */
+.intro{padding-top:clamp(36px,7vw,80px);padding-bottom:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.intro h1{margin:0;font:400 clamp(38px,6vw,68px)/1.02 var(--serif);letter-spacing:-.015em;max-width:13em}
+.intro p{margin:14px 0 0;color:var(--soft);max-width:34em}
+.tabs{display:flex;flex-wrap:wrap;gap:22px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:44px;font:400 22px/1 var(--serif);color:var(--soft);cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--ink);font-style:italic;border-color:var(--ink)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 22px;padding-bottom:clamp(56px,8vw,96px)}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 12px}}
+.item{display:block}
+.pic{aspect-ratio:2/3;background:var(--tile);border-radius:6px;overflow:hidden;display:flex;align-items:center;position:relative}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
+.item:hover img{transform:scale(1.035)}
+.pic .ph{width:100%;text-align:center;color:var(--soft);font:italic 400 18px var(--serif)}
+.tag{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:500;background:var(--bg);border:1px solid var(--ink)}
+.tag.new{background:var(--blue);border-color:transparent}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
+.meta .name{font:400 clamp(18px,1.8vw,22px)/1.15 var(--serif)}
+.meta .buy{white-space:nowrap;font-size:12px;font-weight:500;border-bottom:1px solid currentColor}
+.price{color:var(--soft);font-size:13px;margin-top:4px}
+.empty{grid-column:1/-1;color:var(--soft);padding:40px 0}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-bottom:clamp(56px,8vw,96px)}
+.about .card{background:var(--blue);border-radius:6px;padding:clamp(32px,6vw,72px) clamp(24px,5vw,56px);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+.about .card p{margin:0;font:400 clamp(24px,2.8vw,34px)/1.2 var(--serif)}
+.about .card small{font-size:13px;color:#4c5566}
+.about .ph{border-radius:6px;overflow:hidden;background:var(--tile);aspect-ratio:4/5}
+.about .ph{position:relative}
+.about .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.2s ease}
+.about .ph img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.6;box-shadow:0 0 3px rgba(0,0,0,.35)}
+.dots button[aria-current=true]::after{opacity:1}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,64px) 0 28px}
+footer .row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:32px;align-items:start}
+footer .logo{display:inline-block;margin-bottom:12px}
+footer p{margin:0;color:var(--soft);max-width:26em;font-size:14px}
+footer .links{display:flex;flex-direction:column;gap:10px;font-size:13px}
+footer .wa{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+footer .wa p{font-size:13px}
+footer .legal{margin-top:clamp(36px,5vw,56px);padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
+@media(max-width:700px){footer{text-align:center;padding-top:44px}footer .row{grid-template-columns:1fr;justify-items:center;gap:22px}footer p{margin-inline:auto}footer .links{flex-direction:row;justify-content:center;gap:26px}footer .wa{align-items:center}footer .wa p{display:none}footer .legal{margin-top:32px;border-top:0;padding-top:0}}
+</style>
+</head>
+<body>
+
+<div class="strip">Based in the United Arab Emirates</div>
+
+<header class="wrap">
+  <nav>
+    <div class="links"><a href="#shop">Products</a><a href="#about">About Us</a><a id="supWa" href="#" target="_blank" rel="noopener">Support</a></div>
+    <a class="logo" href="#top">artitselfstudio</a>
+    <div class="icons">
+      <a id="topWa" href="#" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.3 2.8 3 5.6 6.2 6.3l1-1.3-1.8-1-.8.8c-1.2-.5-2.3-1.6-2.8-2.8l.8-.8-1-1.8z" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<section class="wrap intro" id="top">
+  <div>
+    <h1>Ceramic pieces, <em>built by hand.</em></h1>
+  </div>
+</section>
+
+<main class="wrap" id="shop">
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="wrap about" id="about">
+  <div class="card">
+    <p>Made slowly, <em>appreciating the human touch.</em></p>
+    <a class="pill" href="#shop">Shop now</a>
+  </div>
+  <div class="ph" id="slides"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><a class="logo" href="#top">artitselfstudio</a><p>Handmade, hand-painted ceramics.</p></div>
+      <div class="links"><a href="#shop">Products</a><a href="#about">About Us</a><a id="footSup" href="#" target="_blank" rel="noopener">Support</a></div>
+      <div class="wa"><p>Orders and questions on WhatsApp</p><a class="pill" id="footWa" href="#" target="_blank" rel="noopener">+971 50 452 5154</a></div>
+    </div>
+    <div class="legal">© 2026 artitselfstudio</div>
+  </div>
+</footer>
+
+<script>
+{
+// ---------- EDIT HERE ----------
+const SHOP = { name: "artitselfstudio", whatsapp: "971504525154" };
+// price in AED (null = "Price on request"; tapping asks for the price). sold: true shows "Sold out". isNew: true shows "New".
+const ITEMS = [
+  { name: "The Birthday",         cat: "Mugs", price: 190,  img: "img/birthday.jpg",  sold: true },
+  { name: "Clouds (mini)",        cat: "Mugs", price: 150,  img: "img/clouds.jpg",    sold: true },
+  { name: "Snoopy Having Coffee", cat: "Mugs", price: 150,  img: "img/coffee.jpg" },
+  { name: "Weekend",              cat: "Mugs", price: 190,  img: "img/weekend.jpg" },
+  { name: "Hubby & Wifey",        cat: "Mugs", price: 330,  img: "img/hubby.jpg" },
+  { name: "Morning",              cat: "Mugs", price: 200,  img: "img/morning.jpg" },
+  { name: "Introvert",            cat: "Mugs", price: 190,  img: "img/introvert.jpg" },
+  { name: "Meow!",                cat: "Mugs", price: 120,  img: "img/meow.jpg" },
+  { name: "Matcha",               cat: "Mugs", price: 140,  img: "img/matcha.jpg" },
+  { name: "Reading Snoopy",       cat: "Mugs", price: 180,  img: "img/reading.jpg",   sold: true },
+  { name: "Social Awkwardness",   cat: "Mugs", price: 170,  img: "img/social.jpg" },
+  { name: "Table for Two",        cat: "Mugs", price: 170,  img: "img/tablefortwo.jpg" },
+  { name: "Bride's Mug",          cat: "Mugs", price: 170,  img: "img/bride.jpg" }
+];
+// photos that fade in turn in the frame beside the blue card
+const SLIDES = [
+  { img: "img/table.jpg",   alt: "A table set with handmade ceramics: crepes, berries, a small cup and flowers" },
+  { img: "img/berries.jpg", alt: "Handmade bowls and cups holding raspberries, blueberries, strawberries and a banana" }
+];
+// -------------------------------
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa = m => "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(m);
+const fmt = p => p == null ? "Price on request" : "Dhs. " + p.toFixed(2) + " AED";
+
+const general = wa("Hi " + SHOP.name + "! I have a question.");
+for (const id of ["topWa","supWa","footWa","footSup"]) document.getElementById(id).href = general;
+
+const cats = [...new Set(ITEMS.map(i => i.cat))];
+let cur = cats[0];
+const tabs = document.getElementById("tabs"), grid = document.getElementById("grid");
+
+function render(){
+  tabs.innerHTML = cats.map(c => `<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  const list = ITEMS.filter(i => i.cat === cur);
+  grid.innerHTML = list.length ? list.map(i => {
+    const msg = i.sold
+      ? `${i.name} is sold out — can I order one?`
+      : i.price != null
+        ? `Hi ${SHOP.name}! I'd like to buy "${i.name}" (Dhs. ${i.price} AED).`
+        : `Hi ${SHOP.name}! I'd like to buy "${i.name}". What is the price?`;
+    const pic = i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">` : `<span class="ph">Photo coming soon</span>`;
+    const tag = i.sold ? '<span class="tag">Sold out</span>' : i.isNew ? '<span class="tag new">New</span>' : '';
+    return `<a class="item" href="${wa(msg)}" target="_blank" rel="noopener">
+      <div class="pic">${pic}</div>
+      <div class="meta"><span class="name">${esc(i.name)}</span><span class="buy">${i.sold ? "Ask" : "Buy"} +</span></div>
+      <div class="price">${esc(fmt(i.price))}</div>
+      ${tag}
+    </a>`;
+  }).join("") : '<p class="empty">New pieces coming soon.</p>';
+}
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; cur = b.dataset.c; render(); });
+render();
+
+const box = document.getElementById("slides");
+box.innerHTML = SLIDES.map((x,n) => `<img src="${esc(x.img)}" alt="${esc(x.alt)}"${n?' loading="lazy"':''} class="${n?'':'on'}">`).join("")
+  + `<div class="dots">${SLIDES.map((x,n)=>`<button type="button" aria-label="Photo ${n+1}" aria-current="${!n}" data-n="${n}"></button>`).join("")}</div>`;
+const pics = box.querySelectorAll("img"), dots = box.querySelectorAll(".dots button");
+let at = 0, timer;
+const show = n => { at = (n + pics.length) % pics.length; pics.forEach((p,i)=>p.classList.toggle("on", i===at)); dots.forEach((d,i)=>d.setAttribute("aria-current", i===at)); };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const start = () => { clearInterval(timer); if (!reduce && pics.length > 1) timer = setInterval(() => show(at+1), 4000); };
+box.querySelector(".dots").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; show(+b.dataset.n); start(); });
+start();
+}
+</script>
+</body>
+</html>
