@@ -165,7 +165,7 @@ const tabs = document.getElementById("tabs"), grid = document.getElementById("gr
 
 function render(){
   tabs.innerHTML = cats.map(c => `<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  const list = ITEMS.filter(i => i.cat === cur);
+  const list = ITEMS.filter(i => i.cat === cur).sort((a, b) => !!a.sold - !!b.sold); // sold-out pieces go last
   grid.innerHTML = list.length ? list.map(i => {
     const msg = i.sold
       ? `${i.name} is sold out — can I order one?`
