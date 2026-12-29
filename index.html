@@ -43,6 +43,13 @@ nav .icons a{display:grid;place-items:center;width:44px;height:44px;border-radiu
 .pic{aspect-ratio:2/3;background:var(--tile);border-radius:6px;overflow:hidden;display:flex;align-items:center;position:relative}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
 .item:hover img{transform:scale(1.035)}
+/* pieces with two photos: swipe on a phone, hover on a computer */
+.pic .track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pic .track::-webkit-scrollbar{display:none}
+.pic .shot{flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.pic .pips{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.pic .pips i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;box-shadow:0 0 3px rgba(0,0,0,.45);transition:opacity .2s}
+.pic .pips i.on{opacity:1}
 .pic .ph{width:100%;text-align:center;color:var(--soft);font:italic 400 18px var(--serif)}
 .tag{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:500;background:var(--bg);border:1px solid var(--ink)}
 .tag.new{background:var(--blue);border-color:transparent}
@@ -130,6 +137,7 @@ footer .legal{margin-top:clamp(36px,5vw,56px);padding-top:18px;border-top:1px so
 // ---------- EDIT HERE ----------
 const SHOP = { name: "artitselfstudio", whatsapp: "971506068583" };
 // price in AED (null = "Price on request"; tapping asks for the price). sold: true shows "Sold out". isNew: true shows "New".
+// Second photo: img: ["img/one.jpg", "img/two.jpg"]. The first one shows first.
 const ITEMS = [
   { name: "The Birthday",         cat: "Mugs", price: 190,  img: "img/birthday.jpg",  sold: true },
   { name: "Clouds (mini)",        cat: "Mugs", price: 150,  img: "img/clouds.jpg",    sold: true },
@@ -143,7 +151,8 @@ const ITEMS = [
   { name: "Reading Snoopy",       cat: "Mugs", price: 180,  img: "img/reading.jpg",   sold: true },
   { name: "Social Awkwardness",   cat: "Mugs", price: 170,  img: "img/social.jpg" },
   { name: "Table for Two",        cat: "Mugs", price: 170,  img: "img/tablefortwo.jpg" },
-  { name: "Bride's Mug",          cat: "Mugs", price: 170,  img: "img/bride.jpg" }
+  { name: "Bride's Mug",          cat: "Mugs", price: 170,  img: "img/bride.jpg" },
+  { name: "The Pair",             cat: "Mugs", price: 250,  img: ["img/pair.jpg", "img/pair-2.jpg"] }
 ];
 // photos that fade in turn in the frame beside the blue card
 const SLIDES = [
@@ -161,6 +170,7 @@ for (const id of ["topWa","supWa","footWa","footSup"]) document.getElementById(i
 
 const cats = [...new Set(ITEMS.map(i => i.cat))];
 let cur = cats[0];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const tabs = document.getElementById("tabs"), grid = document.getElementById("grid");
 
 function render(){
@@ -172,7 +182,11 @@ function render(){
       : i.price != null
         ? `Hi ${SHOP.name}! I'd like to buy "${i.name}" (Dhs. ${i.price} AED).`
         : `Hi ${SHOP.name}! I'd like to buy "${i.name}". What is the price?`;
-    const pic = i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">` : `<span class="ph">Photo coming soon</span>`;
+    const shots = [].concat(i.img || []);
+    const photo = (src, n) => `<img src="${esc(src)}" alt="${esc(i.name)}${n ? ", photo " + (n + 1) : ""}" loading="lazy" draggable="false">`;
+    const pic = shots.length > 1
+      ? `<div class="track" tabindex="-1">${shots.map((x, n) => `<div class="shot">${photo(x, n)}</div>`).join("")}</div><div class="pips" aria-hidden="true">${shots.map((x, n) => `<i${n ? "" : ' class="on"'}></i>`).join("")}</div>`
+      : shots.length ? photo(shots[0], 0) : `<span class="ph">Photo coming soon</span>`;
     const tag = i.sold ? '<span class="tag">Sold out</span>' : i.isNew ? '<span class="tag new">New</span>' : '';
     return `<a class="item" href="${wa(msg)}" target="_blank" rel="noopener">
       <div class="pic">${pic}</div>
@@ -181,6 +195,13 @@ function render(){
       ${tag}
     </a>`;
   }).join("") : '<p class="empty">New pieces coming soon.</p>';
+  grid.querySelectorAll(".track").forEach(t => {
+    const pips = t.nextElementSibling.children, item = t.closest(".item");
+    const go = n => t.scrollTo({ left: n * t.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
+    t.addEventListener("scroll", () => { const n = Math.round(t.scrollLeft / t.clientWidth); [...pips].forEach((p, k) => p.classList.toggle("on", k === n)); }, { passive: true });
+    item.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") go(1); });
+    item.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") go(0); });
+  });
 }
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; cur = b.dataset.c; render(); });
 render();
